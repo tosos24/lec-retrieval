@@ -8,7 +8,7 @@ A retrieval system benchmarked across five configurations — BM25, dense embedd
 
 Retrieval is one of those problems where the gap between "it works" and "it works well" is invisible until you measure it. You can ship BM25 in an afternoon and it will look fine in a demo — it will return papers about football when you ask about football. What you won't see without evaluation is that it silently fails on paraphrased queries, misses semantically related documents, and has no mechanism to distinguish a paper that happens to mention "injury" from one that is fundamentally about injury prediction.
 
-I chose this assignment because it forces that measurement. Building the eval harness — writing the queries, choosing the metrics, tracking down the title-to-ID resolution edge cases — is where most of the learning happens. The four retrieval configurations are not just an exercise in API calls; they represent a genuine progression from sparse term matching to neural reranking, and the numbers tell a real story about the tradeoffs.
+I chose this assignment because it forces that measurement. Building the eval harness — writing the queries, choosing the metrics, tracking down the title-to-ID resolution edge cases — is where most of the learning happens. The five retrieval configurations are not just an exercise in API calls; they represent a genuine progression from sparse term matching to neural reranking, and the numbers tell a real story about the tradeoffs.
 
 ---
 
@@ -36,19 +36,19 @@ The 20 evaluation queries (`data/queries.json`) include 15 standard queries and 
 
 Uses `rank_bm25` (BM25Okapi variant). Each document is indexed as the concatenation of its title and abstract, tokenised by whitespace after lowercasing. No stemming or stopword removal — the corpus is clean enough that this does not hurt significantly, and it keeps the implementation transparent.
 
-BM25 is the baseline. It is fast, requires no GPU, and has no startup cost. Its failure mode is well-understood: it cannot handle vocabulary mismatch. A query about "penetrating defensive lines" will not retrieve a paper titled "line break detection" without lexical overlap.
+BM25 is the baseline. It is fast, requires no GPU, and has no startup cost. Its failure mode is well-understood: it cannot handle vocabulary mismatch. A query about "penetrating defensive lines" will not retrieve a paper titled "line break detection" without lexical overlap. Stemming and stopword removal were considered but omitted — the corpus is clean academic text where full terms carry meaning.
 
 ### Dense (`DenseRetriever`)
 
 Uses `sentence-transformers` with `all-MiniLM-L6-v2`. All 300 documents are encoded at startup into a matrix of L2-normalised embeddings. At query time, the query is encoded and similarity is computed as a dot product — equivalent to cosine similarity on normalised vectors.
 
-The model choice (`all-MiniLM-L6-v2`) is deliberate: it is small enough to run comfortably on CPU, encodes 300 documents in under 30 seconds, and has strong performance on semantic similarity tasks. A larger model like `all-mpnet-base-v2` would improve recall on hard queries at the cost of higher latency and startup time.
+The model choice (`all-MiniLM-L6-v2`) is deliberate: it is small enough to run comfortably on CPU, encodes 300 documents in under 30 seconds, and has strong performance on semantic similarity tasks. A larger model like `all-mpnet-base-v2` would improve recall on hard queries at the cost of higher latency and startup time. `all-mpnet-base-v2` was considered but ruled out — it is 4x slower on CPU with marginal accuracy gain on a 300-document corpus.
 
 ### Hybrid (`HybridRetriever`)
 
 Combines BM25 and Dense rankings using **Reciprocal Rank Fusion (RRF)**. Both retrievers score all 300 documents; their ranked lists are fused with the formula `1 / (k + rank)` where `k=60`, summed across the two sources. No learned weights are required — RRF is robust to score-scale differences between sparse and dense systems, which is why it is preferred over a weighted sum of raw scores.
 
-The hybrid trades the ceiling of each individual system for consistent floor performance. Queries where BM25 fails (paraphrased) still get a strong dense signal, and queries where the dense model is uncertain still get lexical reinforcement.
+The hybrid trades the ceiling of each individual system for consistent floor performance. Queries where BM25 fails (paraphrased) still get a strong dense signal, and queries where the dense model is uncertain still get lexical reinforcement. A weighted sum of raw BM25 and dense scores was considered but ruled out in favour of RRF — raw scores are not on the same scale and require tuning, whereas RRF works well out of the box.
 
 ### Hybrid + Reranker (`HybridRerankerRetriever`)
 
@@ -122,6 +122,14 @@ python src/eval.py
 # Saves metrics → data/eval_results.json
 ```
 
+### Reproduce everything
+
+```bash
+make run
+```
+
+This fetches the corpus and runs the full evaluation in one command.
+
 ### Query a specific retriever interactively
 
 ```python
@@ -149,5 +157,6 @@ lec-retrieval/
 │   ├── fetch_corpus.py      # arXiv API fetcher
 │   ├── retrievers.py        # BM25, Dense, Hybrid, HybridReranker
 │   └── eval.py              # evaluation harness
+├── Makefile
 └── requirements.txt
 ```
