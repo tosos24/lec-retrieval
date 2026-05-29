@@ -1,0 +1,7 @@
+rank_bm25
+sentence-transformers
+faiss-cpu
+requests
+numpy
+pandas
+tqdm

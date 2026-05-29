@@ -1,0 +1,32 @@
+{
+  "BM25": {
+    "recall@5": 0.75,
+    "mrr": 0.75,
+    "p95_latency_ms": 0.68,
+    "n_queries": 20
+  },
+  "Dense": {
+    "recall@5": 0.95,
+    "mrr": 0.9,
+    "p95_latency_ms": 13.91,
+    "n_queries": 20
+  },
+  "Hybrid": {
+    "recall@5": 0.9,
+    "mrr": 0.8017,
+    "p95_latency_ms": 13.87,
+    "n_queries": 20
+  },
+  "HybridReranker": {
+    "recall@5": 1.0,
+    "mrr": 0.9292,
+    "p95_latency_ms": 2120.27,
+    "n_queries": 20
+  },
+  "HybridReranker(top-10)": {
+    "recall@5": 0.95,
+    "mrr": 0.925,
+    "p95_latency_ms": 985.82,
+    "n_queries": 20
+  }
+}

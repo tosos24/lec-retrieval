@@ -1,0 +1,23 @@
+[
+  {"id": "q1", "query": "expected goals model football explainability", "relevant_doc_titles": ["Explainable expected goal models for performance analysis in football analytics"]},
+  {"id": "q2", "query": "player ranking performance evaluation soccer machine learning", "relevant_doc_titles": ["PlayeRank: data-driven performance evaluation and player ranking in soccer via a machine learning approach"]},
+  {"id": "q3", "query": "passing network optimisation football", "relevant_doc_titles": ["Identification and Optimization of High-Performance Passing Networks in Football"]},
+  {"id": "q4", "query": "injury prediction training load football", "relevant_doc_titles": ["Predictive modelling of football injuries", "Predictive modelling of training loads and injury in Australian football"]},
+  {"id": "q5", "query": "goalkeeper clustering performance evaluation", "relevant_doc_titles": ["Soccer Goalkeeper Performance Evaluation: Clustering Approach"]},
+  {"id": "q6", "query": "transfer fee prediction AI football", "relevant_doc_titles": ["Performance Insights-based AI-driven Football Transfer Fee Prediction"]},
+  {"id": "q7", "query": "team formation classification 4-4-2 analytics", "relevant_doc_titles": ["\"Does 4-4-2 exist?\" -- An Analytics Approach to Understand and Classify Football Team Formations in Single Match Situations"]},
+  {"id": "q8", "query": "match outcome prediction Poisson machine learning comparison", "relevant_doc_titles": ["Match predictions in soccer: Machine learning vs. Poisson approaches"]},
+  {"id": "q9", "query": "player tracking movement analysis at scale", "relevant_doc_titles": ["Analyzing In-Game Movements of Soccer Players at Scale"]},
+  {"id": "q10", "query": "penalty kick direction prediction human action recognition", "relevant_doc_titles": ["Predicting Soccer Penalty Kick Direction Using Human Action Recognition"]},
+  {"id": "q11", "query": "football betting market Asian handicap Bayesian", "relevant_doc_titles": ["Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"]},
+  {"id": "q12", "query": "player market value prediction football", "relevant_doc_titles": ["Prediction of Football Player Value using Bayesian Ensemble Approach", "What should clubs monitor to predict future value of football players"]},
+  {"id": "q13", "query": "automatic passing strategy detection soccer", "relevant_doc_titles": ["Automatic Extraction of the Passing Strategies of Soccer Teams"]},
+  {"id": "q14", "query": "fantasy football performance prediction multi-stream data", "relevant_doc_titles": ["Multi-stream Data Analytics for Enhanced Performance Prediction in Fantasy Football"]},
+  {"id": "q15", "query": "defensive role off-ball evaluation machine learning", "relevant_doc_titles": ["A Machine Learning Framework for Off Ball Defensive Role and Performance Evaluation in Football"]},
+
+  {"id": "q16", "query": "how do attackers penetrate defensive lines in football", "relevant_doc_titles": ["Analysis of Line Break prediction models for detecting defensive breakthrough in football"], "hard": true, "reason": "paraphrased - uses penetrate/attackers instead of line break/breakthrough"},
+  {"id": "q17", "query": "how player movement affects team ball control dynamics", "relevant_doc_titles": ["Uncovering influence of football players' behaviour on team performance in ball possession through dynamical modelling"], "hard": true, "reason": "paraphrased - ball control instead of ball possession, movement instead of behaviour"},
+  {"id": "q18", "query": "where footballers look during a match gaze tracking", "relevant_doc_titles": ["Wide Open Gazes: Quantifying Visual Exploratory Behavior in Soccer with Pose Enhanced Positional Data"], "hard": true, "reason": "paraphrased - gaze/look instead of visual exploratory behavior"},
+  {"id": "q19", "query": "are football results becoming easier to forecast over time across leagues", "relevant_doc_titles": ["Football is becoming more predictable; Network analysis of 88 thousands matches in 11 major leagues"], "hard": true, "reason": "multi-hop - requires connecting predictability trend with network analysis methodology"},
+  {"id": "q20", "query": "what can artificial intelligence contribute to professional football decision making", "relevant_doc_titles": ["Game Plan: What AI can do for Football, and What Football can do for AI"], "hard": true, "reason": "ambiguous - broad question could match many documents but this is the most direct answer"}
+]
